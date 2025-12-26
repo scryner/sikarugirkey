@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 
 function App() {
@@ -32,14 +33,14 @@ function App() {
       e.preventDefault();
       try {
         await writeText(input);
-        await getCurrentWindow().hide();
+        await invoke("hide_app");
         setInput("");
       } catch (err) {
         console.error(err);
       }
     } else if (e.key === "Escape") {
       e.preventDefault();
-      await getCurrentWindow().hide();
+      await invoke("hide_app");
     }
   };
 
