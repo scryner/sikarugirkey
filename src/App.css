@@ -3,7 +3,8 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: dark; /* Force dark mode look */
+  color-scheme: dark;
+  /* Force dark mode look */
   color: rgba(255, 255, 255, 0.9);
   background-color: transparent;
 
@@ -13,7 +14,8 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
@@ -33,7 +35,8 @@ html, body {
   height: 100%;
   display: flex;
   align-items: center;
-  background: rgba(30, 30, 35, 0.85); /* Dark glassy */
+  background: rgba(30, 30, 35, 0.85);
+  /* Dark glassy */
   backdrop-filter: blur(25px);
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -44,15 +47,10 @@ html, body {
 }
 
 .container:focus-within {
-    border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
-.search-icon {
-    display: flex;
-    align-items: center;
-    color: rgba(255, 255, 255, 0.5);
-    margin-right: 12px;
-}
+
 
 input {
   flex: 1;
@@ -63,7 +61,8 @@ input {
   color: white;
   height: 100%;
   font-weight: 300;
-  caret-color: #646cff; /* Distinct caret */
+  caret-color: #646cff;
+  /* Distinct caret */
 }
 
 input::placeholder {
@@ -71,11 +70,11 @@ input::placeholder {
 }
 
 .badge {
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 10px;
-    white-space: nowrap;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 10px;
+  white-space: nowrap;
 }
