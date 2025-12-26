@@ -12,7 +12,7 @@ fn hide_app(app: tauri::AppHandle) {
     #[cfg(target_os = "macos")]
     {
         use tauri::ActivationPolicy;
-        app.set_activation_policy(ActivationPolicy::Accessory);
+        let _ = app.set_activation_policy(ActivationPolicy::Accessory);
         let _ = app.hide();
     }
 }
