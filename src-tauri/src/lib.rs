@@ -21,6 +21,11 @@ fn hide_app(app: tauri::AppHandle) {
 pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
+            #[cfg(target_os = "macos")]
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.set_shadow(false);
+            }
+
             #[cfg(desktop)]
             {
                 use tauri_plugin_global_shortcut::{Code, Modifiers, ShortcutState};
@@ -37,6 +42,8 @@ pub fn run() {
                                     } else {
                                         let _ = window.show();
                                         let _ = window.set_focus();
+                                        #[cfg(target_os = "macos")]
+                                        let _ = window.set_shadow(false);
                                     }
                                 }
                             }

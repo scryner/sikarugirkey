@@ -10,7 +10,13 @@ function App() {
 
   useEffect(() => {
     // Focus on input whenever the window gains focus
-    const unlisten = getCurrentWindow().onFocusChanged(({ payload: focused }) => {
+    const appWindow = getCurrentWindow();
+    // Force transparency and disable shadow (shadow handled in Rust usually, but JS can reinforce)
+    // Note: setShadow might not be exposed in all versions, checking if method exists or just rely on Rust.
+    // However, setBackgroundColor is key.
+    appWindow.setBackgroundColor({ red: 0, green: 0, blue: 0, alpha: 0 });
+
+    const unlisten = appWindow.onFocusChanged(({ payload: focused }) => {
       if (focused) {
         inputRef.current?.focus();
         // Optional: Select all text on focus?
